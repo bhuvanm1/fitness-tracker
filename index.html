@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FatFit — Fitness Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-gradient-bg"></div>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">🥗</span>
+        <span class="brand-text">
+          <span class="brand-title">FatFit</span>
+          <span class="brand-subtitle">Workouts • Progress • Nutrition</span>
+        </span>
+      </div>
+      <nav class="nav-pills">
+        <button class="nav-pill active" data-section="workouts">Workouts</button>
+        <button class="nav-pill" data-section="nutrition">Diet Plan</button>
+        <button class="nav-pill" data-section="overview">Overview</button>
+      </nav>
+    </header>
+
+    <main class="app-layout">
+      <section class="panel panel-primary" id="workouts-section">
+        <div class="panel-header">
+          <div class="panel-header-row">
+            <div class="panel-header-text">
+              <h2>Workout Planner & Log</h2>
+              <p>Track your training by muscle group and monitor your progress.</p>
+            </div>
+            <div class="panel-hero">
+              <img
+                src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=80"
+                alt="Gym workout equipment"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+          <div class="icon-strip" aria-label="Muscle groups">
+            <span class="icon-chip" title="Chest">🫁 Chest</span>
+            <span class="icon-chip" title="Back">🧱 Back</span>
+            <span class="icon-chip" title="Shoulders">🧍 Shoulders</span>
+            <span class="icon-chip" title="Arms">💪 Arms</span>
+            <span class="icon-chip" title="Legs">🦵 Legs</span>
+          </div>
+          <div class="mini-dashboard">
+            <div class="mini-card">
+              <strong>Step 1</strong>
+              <span>Pick your muscle group and exercise.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Step 2</strong>
+              <span>Add sets, reps, and weight.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Step 3</strong>
+              <span>Track progress in Overview.</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="workout-form" class="form-grid">
+          <div class="field">
+            <label for="workout-date">Date</label>
+            <input type="date" id="workout-date" required />
+          </div>
+
+          <div class="field">
+            <label for="muscle-group">Muscle group</label>
+            <select id="muscle-group" required>
+              <option value="">Select muscle group</option>
+              <option value="Chest">Chest</option>
+              <option value="Back">Back</option>
+              <option value="Shoulders">Shoulders</option>
+              <option value="Arms">Arms</option>
+              <option value="Legs">Legs</option>
+              <option value="Core">Core</option>
+              <option value="Full Body">Full Body</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="exercise-name">Exercise</label>
+            <input
+              type="text"
+              id="exercise-name"
+              placeholder="e.g. Bench Press"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="sets">Sets</label>
+            <input type="number" id="sets" min="1" max="10" value="3" required />
+          </div>
+
+          <div class="field">
+            <label for="reps">Reps / Set</label>
+            <input type="number" id="reps" min="1" max="50" value="10" required />
+          </div>
+
+          <div class="field">
+            <label for="weight">Weight (kg)</label>
+            <input
+              type="number"
+              id="weight"
+              min="0"
+              max="500"
+              step="0.5"
+              placeholder="Optional"
+            />
+          </div>
+
+          <div class="field full-width">
+            <label for="notes">Notes</label>
+            <textarea
+              id="notes"
+              rows="2"
+              placeholder="How did it feel? PRs, tempo, etc."
+            ></textarea>
+          </div>
+
+          <div class="form-actions full-width">
+            <button type="submit" class="btn btn-accent">Add Workout</button>
+            <button type="button" id="clear-workouts" class="btn btn-ghost">
+              Clear All
+            </button>
+          </div>
+        </form>
+
+        <div class="card suggestion-card">
+          <h3>Recommended Workouts</h3>
+          <p class="suggestion-subtitle">
+            Selected muscle group:
+            <span id="selected-muscle-label">Choose one</span>
+          </p>
+          <ul id="workout-suggestions" class="suggestions-list">
+            <li>Select a muscle group to see suggested exercises.</li>
+          </ul>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table" id="workout-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Muscle</th>
+                <th>Exercise</th>
+                <th>Sets × Reps</th>
+                <th>Weight</th>
+                <th>Volume</th>
+                <th>Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel panel-secondary" id="nutrition-section">
+        <div class="panel-header">
+          <div class="panel-header-row">
+            <div class="panel-header-text">
+              <h2>Diet Planner & Macro Calculator</h2>
+              <p>
+                Enter your details and goal to get a colorful nutrition breakdown.
+              </p>
+            </div>
+            <div class="panel-hero">
+              <img
+                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80"
+                alt="Healthy colorful diet meal"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+        </div>
+
+        <form id="nutrition-form" class="form-grid">
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" required>
+              <option value="">Select gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="age">Age (years)</label>
+            <input type="number" id="age" min="10" max="100" required />
+          </div>
+
+          <div class="field">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" id="weight-input" min="30" max="250" required />
+          </div>
+
+          <div class="field">
+            <label for="height">Height (cm)</label>
+            <input type="number" id="height" min="130" max="230" required />
+          </div>
+
+          <div class="field">
+            <label for="activity">Activity level</label>
+            <select id="activity" required>
+              <option value="">Select activity</option>
+              <option value="1.2">Sedentary (little or no exercise)</option>
+              <option value="1.375">Lightly active (1–3 days/week)</option>
+              <option value="1.55">Moderately active (3–5 days/week)</option>
+              <option value="1.725">Very active (6–7 days/week)</option>
+              <option value="1.9">Athlete / physical job</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="goal">Goal</label>
+            <select id="goal" required>
+              <option value="">Select goal</option>
+              <option value="fat_loss">Fat Loss</option>
+              <option value="maintain">Maintain</option>
+              <option value="gain">Weight Gain</option>
+            </select>
+          </div>
+
+          <div class="form-actions full-width">
+            <button type="submit" class="btn btn-accent">Calculate Plan</button>
+            <button type="button" id="reset-nutrition" class="btn btn-ghost">
+              Reset
+            </button>
+          </div>
+        </form>
+
+        <div id="nutrition-results" class="results-grid hidden">
+          <div class="card card-highlight">
+            <h3>Daily Targets</h3>
+            <p class="results-calories">
+              <span id="calories-target">0</span> kcal / day
+            </p>
+            <p class="results-goal" id="goal-label"></p>
+          </div>
+
+          <div class="card card-macros">
+            <h3>Macro Breakdown</h3>
+            <div class="macro-bars">
+              <div class="macro-bar macro-protein">
+                <span>Protein</span>
+                <span id="protein-grams">0 g</span>
+              </div>
+              <div class="macro-bar macro-carbs">
+                <span>Carbs</span>
+                <span id="carb-grams">0 g</span>
+              </div>
+              <div class="macro-bar macro-fats">
+                <span>Fats</span>
+                <span id="fat-grams">0 g</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-diet-plan">
+            <h3>Suggested Diet Plan</h3>
+            <ul id="diet-suggestions" class="diet-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-tertiary" id="overview-section">
+        <div class="panel-header">
+          <div class="panel-header-row">
+            <div class="panel-header-text">
+              <h2>Weekly Overview</h2>
+              <p>A colorful snapshot of your training split and volume.</p>
+            </div>
+            <div class="panel-hero">
+              <img
+                src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+                alt="Fitness training"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="overview-grid">
+          <div class="card">
+            <h3>Volume by Muscle Group (Last 7 Days)</h3>
+            <div id="volume-chart" class="chip-cloud"></div>
+          </div>
+          <div class="card">
+            <h3>Quick Stats</h3>
+            <ul class="stats-list">
+              <li>
+                <span>Total workouts</span>
+                <span id="stat-workouts">0</span>
+              </li>
+              <li>
+                <span>Total sets</span>
+                <span id="stat-sets">0</span>
+              </li>
+              <li>
+                <span>Favorite muscle group</span>
+                <span id="stat-favorite">–</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Built for color lovers & lifters.</span>
+      <span class="footer-dot">•</span>
+      <span>Tip: Save this page to your home screen for quick access.</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
